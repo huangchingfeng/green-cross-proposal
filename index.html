@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>綠十字 AI 導入輔導提案 | 阿峰老師</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ========================================
+   RESET & BASE
+   ======================================== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cyan: #00D4FF;
+  --cyan-light: #33DDFF;
+  --cyan-dark: #0099BB;
+  --navy-1: #0A1628;
+  --navy-2: #0F1D32;
+  --navy-3: #152035;
+  --navy-4: #1B2A45;
+  --navy-5: #223558;
+  --white: #FFFFFF;
+  --gray-200: #C7C7CC;
+  --gray-300: #8E8E93;
+  --gray-400: #636366;
+  --gray-500: #48484A;
+  --orange: #FF6B35;
+  --success: #34C759;
+  --warning: #FF9F0A;
+  --error: #FF453A;
+  --violet: #A78BFA;
+  --pink: #F472B6;
+
+  --font-main: 'Inter', 'Noto Sans TC', -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+
+  --glow: 0 0 20px rgba(0,212,255,0.15), 0 0 40px rgba(0,212,255,0.05);
+  --glow-strong: 0 0 20px rgba(0,212,255,0.3), 0 0 60px rgba(0,212,255,0.1);
+}
+
+html { scroll-behavior: smooth; font-size: 18px; }
+
+body {
+  font-family: var(--font-main);
+  background: var(--navy-1);
+  color: var(--gray-200);
+  overflow-x: hidden;
+  line-height: 1.75;
+  font-size: 1rem;
+}
+
+/* ========================================
+   PARTICLE CANVAS
+   ======================================== */
+#particles-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ========================================
+   NAVIGATION
+   ======================================== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 72px;
+  background: rgba(10, 22, 40, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--navy-3);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  transition: all 0.3s ease;
+}
+
+nav.scrolled {
+  background: rgba(10, 22, 40, 0.95);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.nav-logo {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--cyan);
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--gray-300);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--cyan);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--cyan); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ========================================
+   SECTIONS
+   ======================================== */
+section {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 10vw;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--cyan);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -2px;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease 0.1s;
+}
+
+.section-desc {
+  font-size: 1.1rem;
+  color: var(--gray-200);
+  max-width: 720px;
+  line-height: 1.8;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease 0.2s;
+}
+
+.visible .section-label,
+.visible .section-title,
+.visible .section-desc,
+.visible .animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================================
+   HERO
+   ======================================== */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(0,212,255,0.08);
+  animation: pulse-ring 6s ease-in-out infinite;
+}
+
+.hero-bg-ring:nth-child(1) { width: 600px; height: 600px; animation-delay: 0s; }
+.hero-bg-ring:nth-child(2) { width: 800px; height: 800px; animation-delay: 1s; }
+.hero-bg-ring:nth-child(3) { width: 1000px; height: 1000px; animation-delay: 2s; }
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.hero-badge {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 100px;
+  background: rgba(0,212,255,0.1);
+  color: var(--cyan);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 36px;
+  animation: fadeInDown 1s ease 0.2s both;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -3px;
+  line-height: 1.05;
+  margin-bottom: 28px;
+  animation: fadeInUp 1s ease 0.4s both;
+}
+
+.hero-title .highlight {
+  background: linear-gradient(135deg, var(--cyan), var(--cyan-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: var(--gray-300);
+  max-width: 640px;
+  margin: 0 auto 56px;
+  line-height: 1.7;
+  animation: fadeInUp 1s ease 0.6s both;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  background: var(--cyan);
+  color: var(--navy-1);
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  animation: fadeInUp 1s ease 0.8s both;
+}
+
+.hero-cta:hover {
+  background: var(--cyan-light);
+  box-shadow: var(--glow-strong);
+  transform: translateY(-2px);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 56px;
+  justify-content: center;
+  margin-top: 72px;
+  animation: fadeInUp 1s ease 1s both;
+}
+
+.hero-stat-num {
+  font-size: 44px;
+  font-weight: 900;
+  color: var(--cyan);
+  font-family: var(--font-mono);
+}
+
+.hero-stat-label {
+  font-size: 15px;
+  color: var(--gray-400);
+  margin-top: 6px;
+}
+
+/* ========================================
+   TIMELINE
+   ======================================== */
+.timeline {
+  position: relative;
+  max-width: 880px;
+  margin: 56px auto 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--cyan), transparent);
+}
+
+.timeline-item {
+  display: flex;
+  gap: 36px;
+  margin-bottom: 48px;
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.6s ease;
+}
+
+.visible .timeline-item { opacity: 1; transform: translateX(0); }
+.visible .timeline-item:nth-child(2) { transition-delay: 0.15s; }
+.visible .timeline-item:nth-child(3) { transition-delay: 0.3s; }
+
+.timeline-dot {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  border-radius: 50%;
+  background: var(--navy-2);
+  border: 2px solid var(--cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.timeline-content h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.timeline-content p {
+  font-size: 1rem;
+  color: var(--gray-300);
+  line-height: 1.7;
+}
+
+.timeline-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.badge-done { background: rgba(52,199,89,0.1); color: var(--success); }
+.badge-next { background: rgba(0,212,255,0.1); color: var(--cyan); }
+
+/* ========================================
+   DUAL TRACK
+   ======================================== */
+.dual-track-container {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  gap: 0;
+  max-width: 1060px;
+  margin: 56px auto 0;
+  align-items: stretch;
+}
+
+.track-card {
+  background: var(--navy-2);
+  border: 1px solid var(--navy-3);
+  border-radius: 16px;
+  padding: 44px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.8s ease;
+}
+
+.track-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+
+.track-a::before { background: linear-gradient(90deg, var(--cyan), var(--cyan-dark)); }
+.track-b::before { background: linear-gradient(90deg, var(--orange), #FF9F0A); }
+
+.visible .track-a { opacity: 1; transform: translateX(0); }
+.visible .track-b { opacity: 1; transform: translateX(0); }
+.track-a { transform: translateX(-40px); }
+.track-b { transform: translateX(40px); }
+
+.track-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 28px;
+}
+
+.track-a .track-icon { background: rgba(0,212,255,0.1); }
+.track-b .track-icon { background: rgba(255,107,53,0.1); }
+
+.track-card h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.track-card .track-subtitle {
+  font-size: 1rem;
+  color: var(--gray-300);
+  margin-bottom: 28px;
+}
+
+.track-features { list-style: none; }
+
+.track-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+  font-size: 1rem;
+  color: var(--gray-200);
+  line-height: 1.6;
+}
+
+.track-features li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  border-radius: 50%;
+  margin-top: 8px;
+}
+
+.track-a .track-features li::before { background: var(--cyan); }
+.track-b .track-features li::before { background: var(--orange); }
+
+.track-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.track-divider::before {
+  content: '';
+  position: absolute;
+  top: 10%; bottom: 10%;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--navy-5), transparent);
+}
+
+.track-plus {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--navy-3);
+  border: 2px solid var(--navy-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cyan);
+  position: relative;
+  z-index: 1;
+  animation: pulse-plus 2s ease-in-out infinite;
+}
+
+@keyframes pulse-plus {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,212,255,0.2); }
+  50% { box-shadow: 0 0 0 14px rgba(0,212,255,0); }
+}
+
+/* ========================================
+   DEPARTMENT NEEDS
+   ======================================== */
+.dept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+  max-width: 1200px;
+  margin: 56px auto 0;
+}
+
+.dept-card {
+  background: var(--navy-2);
+  border: 1px solid var(--navy-3);
+  border-radius: 14px;
+  padding: 36px;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.visible .dept-card { opacity: 1; transform: translateY(0); }
+.visible .dept-card:nth-child(1) { transition-delay: 0s; }
+.visible .dept-card:nth-child(2) { transition-delay: 0.1s; }
+.visible .dept-card:nth-child(3) { transition-delay: 0.2s; }
+.visible .dept-card:nth-child(4) { transition-delay: 0.3s; }
+.visible .dept-card:nth-child(5) { transition-delay: 0.4s; }
+
+.dept-card:hover {
+  border-color: rgba(0,212,255,0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.dept-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.dept-emoji {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.dept-card:nth-child(1) .dept-emoji { background: rgba(0,212,255,0.1); }
+.dept-card:nth-child(2) .dept-emoji { background: rgba(255,107,53,0.1); }
+.dept-card:nth-child(3) .dept-emoji { background: rgba(167,139,250,0.1); }
+.dept-card:nth-child(4) .dept-emoji { background: rgba(244,114,182,0.1); }
+.dept-card:nth-child(5) .dept-emoji { background: rgba(52,199,89,0.1); }
+
+.dept-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.dept-person {
+  font-size: 14px;
+  color: var(--gray-400);
+}
+
+.dept-pain {
+  background: rgba(255,69,58,0.08);
+  border-left: 3px solid var(--error);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 0.95rem;
+  color: var(--gray-200);
+  line-height: 1.6;
+}
+
+.dept-solution {
+  background: rgba(52,199,89,0.08);
+  border-left: 3px solid var(--success);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  color: var(--gray-200);
+  line-height: 1.6;
+}
+
+.dept-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 14px;
+  border-radius: 100px;
+  background: rgba(0,212,255,0.1);
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 14px;
+}
+
+/* ========================================
+   5-PHASE ROADMAP (VERTICAL)
+   ======================================== */
+.roadmap-v {
+  max-width: 900px;
+  margin: 56px auto 0;
+  position: relative;
+}
+
+.roadmap-v::before {
+  content: '';
+  position: absolute;
+  left: 40px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--cyan), var(--orange), var(--success), var(--violet), var(--pink));
+  border-radius: 2px;
+}
+
+.phase-row {
+  display: flex;
+  gap: 36px;
+  margin-bottom: 48px;
+  position: relative;
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.6s ease;
+}
+
+.visible .phase-row { opacity: 1; transform: translateX(0); }
+.visible .phase-row:nth-child(1) { transition-delay: 0s; }
+.visible .phase-row:nth-child(2) { transition-delay: 0.12s; }
+.visible .phase-row:nth-child(3) { transition-delay: 0.24s; }
+.visible .phase-row:nth-child(4) { transition-delay: 0.36s; }
+.visible .phase-row:nth-child(5) { transition-delay: 0.48s; }
+
+.phase-dot-v {
+  width: 80px;
+  height: 80px;
+  min-width: 80px;
+  border-radius: 50%;
+  background: var(--navy-2);
+  border: 3px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.phase-row:nth-child(1) .phase-dot-v { border-color: var(--cyan); }
+.phase-row:nth-child(2) .phase-dot-v { border-color: var(--orange); }
+.phase-row:nth-child(3) .phase-dot-v { border-color: var(--success); }
+.phase-row:nth-child(4) .phase-dot-v { border-color: var(--violet); }
+.phase-row:nth-child(5) .phase-dot-v { border-color: var(--pink); }
+
+.phase-body { flex: 1; }
+
+.phase-num-v {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.phase-row:nth-child(1) .phase-num-v { color: var(--cyan); }
+.phase-row:nth-child(2) .phase-num-v { color: var(--orange); }
+.phase-row:nth-child(3) .phase-num-v { color: var(--success); }
+.phase-row:nth-child(4) .phase-num-v { color: var(--violet); }
+.phase-row:nth-child(5) .phase-num-v { color: var(--pink); }
+
+.phase-name-v {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.phase-desc-v {
+  font-size: 1rem;
+  color: var(--gray-300);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.phase-details {
+  background: var(--navy-2);
+  border: 1px solid var(--navy-3);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.phase-details li {
+  font-size: 0.95rem;
+  color: var(--gray-200);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--navy-3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  line-height: 1.5;
+}
+
+.phase-details li:last-child { border-bottom: none; }
+
+.phase-details li::before {
+  content: '>';
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.phase-output {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+.phase-row:nth-child(1) .phase-output { background: rgba(0,212,255,0.1); color: var(--cyan); }
+.phase-row:nth-child(2) .phase-output { background: rgba(255,107,53,0.1); color: var(--orange); }
+.phase-row:nth-child(3) .phase-output { background: rgba(52,199,89,0.1); color: var(--success); }
+.phase-row:nth-child(4) .phase-output { background: rgba(167,139,250,0.1); color: var(--violet); }
+.phase-row:nth-child(5) .phase-output { background: rgba(244,114,182,0.1); color: var(--pink); }
+
+/* ========================================
+   BNI-STYLE MEETING HIGHLIGHT
+   ======================================== */
+.bni-highlight {
+  max-width: 960px;
+  margin: 56px auto 0;
+  background: linear-gradient(135deg, var(--navy-2), var(--navy-3));
+  border: 1px solid rgba(255,107,53,0.2);
+  border-radius: 20px;
+  padding: 56px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.8s ease;
+}
+
+.visible .bni-highlight { opacity: 1; transform: scale(1); }
+
+.bni-highlight::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -20%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,107,53,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.bni-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.bni-subtitle {
+  font-size: 1.05rem;
+  color: var(--gray-300);
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+
+.ihiw-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+.ihiw-card {
+  background: var(--navy-1);
+  border-radius: 14px;
+  padding: 28px;
+  border: 1px solid var(--navy-3);
+  text-align: center;
+}
+
+.ihiw-icon {
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.ihiw-card h4 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.ihiw-card p {
+  font-size: 0.95rem;
+  color: var(--gray-300);
+  line-height: 1.6;
+}
+
+.bni-note {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--navy-4);
+  font-size: 1rem;
+  color: var(--gray-200);
+  text-align: center;
+  line-height: 1.7;
+}
+
+.bni-note strong { color: var(--orange); }
+
+/* ========================================
+   NOTEBOOK LM HIGHLIGHT
+   ======================================== */
+.nlm-highlight {
+  max-width: 960px;
+  margin: 56px auto 0;
+  background: linear-gradient(135deg, var(--navy-2), var(--navy-3));
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 20px;
+  padding: 56px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.8s ease;
+}
+
+.visible .nlm-highlight { opacity: 1; transform: scale(1); }
+
+.nlm-highlight::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -20%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.nlm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.nlm-use {
+  background: var(--navy-1);
+  border-radius: 14px;
+  padding: 28px;
+  border: 1px solid var(--navy-3);
+}
+
+.nlm-use h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.nlm-use p {
+  font-size: 0.95rem;
+  color: var(--gray-300);
+  line-height: 1.6;
+}
+
+.nlm-cost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--navy-3);
+}
+
+.nlm-cost-item { text-align: center; }
+
+.nlm-cost-price {
+  font-size: 36px;
+  font-weight: 900;
+  font-family: var(--font-mono);
+}
+
+.nlm-cost-free { color: var(--success); }
+.nlm-cost-paid { color: var(--cyan); }
+
+.nlm-cost-label {
+  font-size: 14px;
+  color: var(--gray-400);
+  margin-top: 6px;
+}
+
+.nlm-cost-vs {
+  font-size: 16px;
+  color: var(--gray-400);
+  font-weight: 700;
+}
+
+/* ========================================
+   PRICING
+   ======================================== */
+.pricing-section {
+  max-width: 900px;
+  margin: 56px auto 0;
+}
+
+.pricing-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-bottom: 40px;
+}
+
+.pricing-card {
+  border-radius: 16px;
+  padding: 40px;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.visible .pricing-card { opacity: 1; transform: translateY(0); }
+.visible .pricing-card:nth-child(2) { transition-delay: 0.15s; }
+
+.pricing-standard {
+  background: var(--navy-2);
+  border: 1px solid var(--navy-3);
+}
+
+.pricing-bni {
+  background: var(--navy-2);
+  border: 2px solid var(--orange);
+  box-shadow: 0 0 20px rgba(255,107,53,0.1);
+}
+
+.pricing-badge {
+  position: absolute;
+  top: -14px;
+  right: 24px;
+  padding: 6px 18px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pricing-bni .pricing-badge {
+  background: var(--orange);
+  color: var(--navy-1);
+}
+
+.pricing-card-label {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.pricing-standard .pricing-card-label { color: var(--gray-400); }
+.pricing-bni .pricing-card-label { color: var(--orange); }
+
+.pricing-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.pricing-dollar {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gray-300);
+}
+
+.pricing-number {
+  font-size: 52px;
+  font-weight: 900;
+  font-family: var(--font-mono);
+  color: var(--white);
+  line-height: 1;
+}
+
+.pricing-unit {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--gray-400);
+}
+
+.pricing-bni .pricing-number { color: var(--orange); }
+
+.pricing-note {
+  font-size: 0.95rem;
+  color: var(--gray-300);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.pricing-includes {
+  list-style: none;
+}
+
+.pricing-includes li {
+  font-size: 0.95rem;
+  color: var(--gray-200);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--navy-3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pricing-includes li:last-child { border-bottom: none; }
+
+.pricing-check { color: var(--success); font-size: 16px; }
+
+.pricing-footer {
+  background: var(--navy-2);
+  border: 1px solid var(--navy-3);
+  border-radius: 12px;
+  padding: 24px 32px;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--gray-200);
+  line-height: 1.7;
+  opacity: 0;
+  transition: all 0.6s ease 0.3s;
+}
+
+.visible .pricing-footer { opacity: 1; }
+
+.pricing-footer strong { color: var(--white); }
+.pricing-footer .cyan { color: var(--cyan); }
+
+/* ========================================
+   QUOTE SECTION
+   ======================================== */
+.quote-section {
+  text-align: center;
+  padding: 160px 10vw;
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.quote-text {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.3;
+  max-width: 900px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 1s ease;
+}
+
+.visible .quote-text { opacity: 1; transform: scale(1); }
+
+.quote-text .cyan { color: var(--cyan); }
+.quote-text .orange { color: var(--orange); }
+
+.quote-author {
+  margin-top: 28px;
+  font-size: 1.05rem;
+  color: var(--gray-400);
+  opacity: 0;
+  transition: all 0.6s ease 0.3s;
+}
+
+.visible .quote-author { opacity: 1; }
+
+/* ========================================
+   NEXT STEPS
+   ======================================== */
+.next-steps {
+  max-width: 880px;
+  margin: 56px auto 0;
+}
+
+.step-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--navy-3);
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.5s ease;
+}
+
+.visible .step-row { opacity: 1; transform: translateX(0); }
+.visible .step-row:nth-child(1) { transition-delay: 0s; }
+.visible .step-row:nth-child(2) { transition-delay: 0.1s; }
+.visible .step-row:nth-child(3) { transition-delay: 0.15s; }
+.visible .step-row:nth-child(4) { transition-delay: 0.2s; }
+
+.step-num {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 10px;
+  background: rgba(0,212,255,0.1);
+  color: var(--cyan);
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+}
+
+.step-text {
+  font-size: 1.05rem;
+  color: var(--gray-200);
+  line-height: 1.6;
+}
+
+.step-text strong { color: var(--white); }
+
+.step-who {
+  margin-left: auto;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.step-who.client { background: rgba(255,107,53,0.1); color: var(--orange); }
+.step-who.teacher { background: rgba(0,212,255,0.1); color: var(--cyan); }
+
+/* ========================================
+   CTA
+   ======================================== */
+.cta-section {
+  text-align: center;
+  padding: 160px 10vw;
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(0,212,255,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.cta-title {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -2px;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease;
+}
+
+.visible .cta-title { opacity: 1; transform: translateY(0); }
+
+.cta-info {
+  display: flex;
+  gap: 56px;
+  justify-content: center;
+  margin-top: 56px;
+  flex-wrap: wrap;
+  opacity: 0;
+  transition: all 0.6s ease 0.3s;
+}
+
+.visible .cta-info { opacity: 1; }
+
+.cta-item { text-align: center; }
+
+.cta-item-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.cta-item-value {
+  font-size: 1.1rem;
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.cta-item-value a {
+  color: var(--cyan);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.cta-item-value a:hover { color: var(--cyan-light); }
+
+/* ========================================
+   FOOTER
+   ======================================== */
+footer {
+  text-align: center;
+  padding: 40px;
+  border-top: 1px solid var(--navy-3);
+  font-size: 14px;
+  color: var(--gray-500);
+  position: relative;
+  z-index: 1;
+}
+
+footer a { color: var(--cyan); text-decoration: none; }
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+  html { font-size: 16px; }
+  section, .quote-section, .cta-section { padding: 80px 24px; }
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .dual-track-container { grid-template-columns: 1fr; gap: 24px; }
+  .track-divider { display: none; }
+  .track-a, .track-b { transform: none; }
+  .dept-grid { grid-template-columns: 1fr; }
+  .nlm-grid, .ihiw-grid { grid-template-columns: 1fr; }
+  .pricing-cards { grid-template-columns: 1fr; }
+  .hero-stats { flex-direction: column; gap: 24px; }
+  .cta-info { flex-direction: column; gap: 24px; }
+  .roadmap-v::before { left: 28px; }
+  .phase-dot-v { width: 56px; height: 56px; min-width: 56px; font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <div class="nav-logo">AUTOLAB</div>
+  <ul class="nav-links">
+    <li><a href="#completed">已完成</a></li>
+    <li><a href="#dual-track">雙軌策略</a></li>
+    <li><a href="#departments">部門需求</a></li>
+    <li><a href="#roadmap">五階段規劃</a></li>
+    <li><a href="#pricing">收費方案</a></li>
+    <li><a href="#contact">聯繫我們</a></li>
+  </ul>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section id="hero">
+  <div class="hero-bg-ring"></div>
+  <div class="hero-bg-ring"></div>
+  <div class="hero-bg-ring"></div>
+  <div class="hero-content">
+    <div class="hero-badge">AI IMPLEMENTATION PROPOSAL</div>
+    <h1 class="hero-title">
+      綠十字<br>
+      <span class="highlight">AI 導入輔導提案</span>
+    </h1>
+    <p class="hero-subtitle">
+      雙軌並行策略 — 一邊打造即戰力系統，一邊培養團隊 AI 能力。<br>
+      半年後，你們自己就能造系統。
+    </p>
+    <a href="#dual-track" class="hero-cta">
+      查看輔導方案 <span style="font-size:20px">&#8595;</span>
+    </a>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num counter" data-target="400">0</div>
+        <div class="hero-stat-label">企業合作經驗</div>
+      </div>
+      <div>
+        <div class="hero-stat-num counter" data-target="10000">0</div>
+        <div class="hero-stat-label">培訓學員</div>
+      </div>
+      <div>
+        <div class="hero-stat-num counter" data-target="50">0</div>
+        <div class="hero-stat-label">AI 導入輔導案</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== WHAT WE'VE DONE ====== -->
+<section id="completed">
+  <div class="section-label">COMPLETED</div>
+  <h2 class="section-title">我們已經走到哪了</h2>
+  <p class="section-desc">第一堂 6 小時 AI 基礎課已完成，業務團隊反應熱烈。現在要進入下一階段 — 全公司 AI 導入。</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot">1</div>
+      <div class="timeline-content">
+        <h3>6 小時 AI 基礎課程（業務部）</h3>
+        <p>AI 核心概念、常用工具介紹、現場展示「醫生拜訪公報系統」，不到 1 小時完成系統建置，學員反應熱烈。</p>
+        <span class="timeline-badge badge-done">已完成</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">2</div>
+      <div class="timeline-content">
+        <h3>跨部門需求訪談（2026-03-17）</h3>
+        <p>法規部、產品部、行銷部、財務管理部 — 四大部門同時提出 AI 應用需求，確認雙軌並行方向。</p>
+        <span class="timeline-badge badge-done">已完成</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">3</div>
+      <div class="timeline-content">
+        <h3>全公司 AI 工作坊 + 五階段導入啟動</h3>
+        <p>下一步：全公司每人帶電腦、6 小時完整 AI 工作坊，從這裡開始展開五階段導入計畫。</p>
+        <span class="timeline-badge badge-next">下一步</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== DUAL TRACK ====== -->
+<section id="dual-track">
+  <div class="section-label">CORE STRATEGY</div>
+  <h2 class="section-title">雙軌並行策略</h2>
+  <p class="section-desc">不是選 A 或 B，而是 A 和 B 同時進行。一邊解決眼前問題，一邊建立長期能力。</p>
+
+  <div class="dual-track-container">
+    <div class="track-card track-a">
+      <div class="track-icon">&#9889;</div>
+      <h3>A 軌：即戰力</h3>
+      <p class="track-subtitle">打造 AI 產品，立即見效</p>
+      <ul class="track-features">
+        <li>幫各部門建置 AI 自動化工具</li>
+        <li>使用量計費，不收建置費</li>
+        <li>確認需求後才開始收費</li>
+        <li>快速解決眼前的具體問題</li>
+        <li>系統做好，團隊直接上手</li>
+      </ul>
+    </div>
+
+    <div class="track-divider">
+      <div class="track-plus">+</div>
+    </div>
+
+    <div class="track-card track-b">
+      <div class="track-icon">&#127793;</div>
+      <h3>B 軌：建能力</h3>
+      <p class="track-subtitle">培養團隊，長期自主</p>
+      <ul class="track-features">
+        <li>全公司 AI 工作坊（6 小時）</li>
+        <li>部門主管深度訪談</li>
+        <li>選拔跨部門 AI 種子團隊</li>
+        <li>每月 2-3 次 AI 種子聚會</li>
+        <li>半年後團隊自己造系統</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ====== QUOTE ====== -->
+<section class="quote-section">
+  <div class="quote-text">
+    <span class="cyan">業務要推動，</span><br>
+    <span class="orange">能力要建立。</span>
+  </div>
+  <p class="quote-author">不只是「用別人造好的東西」，更要「自己能夠造東西」</p>
+</section>
+
+<!-- ====== DEPARTMENT NEEDS ====== -->
+<section id="departments">
+  <div class="section-label">DEPARTMENT NEEDS</div>
+  <h2 class="section-title">各部門的 AI 需求</h2>
+  <p class="section-desc">四大部門、五個需求場景 — 從法規文件管理到財務報表自動化，每個都有對應的 AI 解方。</p>
+
+  <div class="dept-grid">
+    <div class="dept-card">
+      <div class="dept-header">
+        <div class="dept-emoji">&#128196;</div>
+        <div>
+          <div class="dept-name">藥室法規部</div>
+          <div class="dept-person">新惠</div>
+        </div>
+      </div>
+      <div class="dept-pain">藥品申請歷程資料混亂 — 紙本 + 電子混合、命名不一致、新人無法快速上手。50 年產品歷史、150-300 個檔案待整理。</div>
+      <div class="dept-solution">先用 NotebookLM 建立藥品知識庫，讓新人也能秒查產品歷史。前提：先建立人工命名規則。</div>
+      <div class="dept-tool">NotebookLM</div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-header">
+        <div class="dept-emoji">&#128218;</div>
+        <div>
+          <div class="dept-name">產品部（知識庫）</div>
+          <div class="dept-person">產品團隊</div>
+        </div>
+      </div>
+      <div class="dept-pain">業務常問產品問題，需要人工翻找大量文獻資料回覆。效率低、知識集中在少數人身上。</div>
+      <div class="dept-solution">NotebookLM 共用功能，上傳文獻 + 開放權限，所有業務都能自行查詢，24 小時不打烊。</div>
+      <div class="dept-tool">NotebookLM 共用</div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-header">
+        <div class="dept-emoji">&#128270;</div>
+        <div>
+          <div class="dept-name">產品部（競品）</div>
+          <div class="dept-person">產品團隊</div>
+        </div>
+      </div>
+      <div class="dept-pain">想自動搜尋 TFDA 上的競品廠商數量，目前靠人工逐筆查詢，費時費力。</div>
+      <div class="dept-solution">用 Manus AI 代為登入 TFDA、輸入關鍵字、自動爬取競品資料。需先測試可行性。</div>
+      <div class="dept-tool">Manus AI</div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-header">
+        <div class="dept-emoji">&#127909;</div>
+        <div>
+          <div class="dept-name">行銷部</div>
+          <div class="dept-person">行銷團隊</div>
+        </div>
+      </div>
+      <div class="dept-pain">需要製作藥品介紹影片給醫生/護理師，目前依賴真人拍攝，成本高、速度慢。</div>
+      <div class="dept-solution">AI 自動生成影片：文獻整理 → TTS 語音 → 虛擬主播呈現。先做靜態版，逐步升級到互動版。</div>
+      <div class="dept-tool">YT Factory + TTS</div>
+    </div>
+
+    <div class="dept-card">
+      <div class="dept-header">
+        <div class="dept-emoji">&#128200;</div>
+        <div>
+          <div class="dept-name">財務管理部</div>
+          <div class="dept-person">小光</div>
+        </div>
+      </div>
+      <div class="dept-pain">正航 ERP 資料需手動串接多張試算表，每天做重複性報表。另需預測標案最有利價格。</div>
+      <div class="dept-solution">手動撈資料 + AI 自動生成管理報表。同步用 NotebookLM 分析歷史標案做價格預測。</div>
+      <div class="dept-tool">NotebookLM + 自動化</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== NOTEBOOK LM HIGHLIGHT ====== -->
+<section id="notebooklm">
+  <div class="section-label">KEY TOOL</div>
+  <h2 class="section-title">NotebookLM：三個部門的共同即戰力</h2>
+  <p class="section-desc">三個部門的需求都能用同一個工具解決。免費開始，立即見效。</p>
+
+  <div class="nlm-highlight">
+    <div class="nlm-grid">
+      <div class="nlm-use">
+        <h4>&#128196; 法規部</h4>
+        <p>藥品歷程知識庫 — 上傳申請文件，新人也能秒查 50 年產品歷史</p>
+      </div>
+      <div class="nlm-use">
+        <h4>&#128218; 產品部</h4>
+        <p>業務 QA 知識庫 — 共用權限，所有業務 24hr 自助查詢文獻</p>
+      </div>
+      <div class="nlm-use">
+        <h4>&#128200; 財務部</h4>
+        <p>標案預測 — 丟入歷史報價單 + 醫院背景，AI 分析最佳報價策略</p>
+      </div>
+    </div>
+    <div class="nlm-cost">
+      <div class="nlm-cost-item">
+        <div class="nlm-cost-price nlm-cost-free">$0</div>
+        <div class="nlm-cost-label">免費版（50 個來源）</div>
+      </div>
+      <div class="nlm-cost-vs">或</div>
+      <div class="nlm-cost-item">
+        <div class="nlm-cost-price nlm-cost-paid">$600<span style="font-size:18px">/月</span></div>
+        <div class="nlm-cost-label">Gemini 訂閱（300 個來源）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 5-PHASE ROADMAP ====== -->
+<section id="roadmap">
+  <div class="section-label">5-PHASE IMPLEMENTATION</div>
+  <h2 class="section-title">五階段導入規劃</h2>
+  <p class="section-desc">從全公司工作坊到 AI 種子團隊自主運作，循序漸進，每一步都有明確產出。</p>
+
+  <div class="roadmap-v">
+    <!-- Phase 1 -->
+    <div class="phase-row">
+      <div class="phase-dot-v">&#127891;</div>
+      <div class="phase-body">
+        <div class="phase-num-v">PHASE 1</div>
+        <div class="phase-name-v">全公司 AI 工作坊</div>
+        <div class="phase-desc-v">上次只針對業務部門，這次所有部門都要來。每人帶筆電，6 小時完整實戰課程。不只聽，要做。</div>
+        <div class="phase-details">
+          <ul>
+            <li>全員參加，每人帶電腦現場操作</li>
+            <li>NotebookLM 深度教學（三個部門都需要）</li>
+            <li>各部門 AI 應用場景實作</li>
+            <li>觀察各部門對 AI 的接受度與學習力</li>
+          </ul>
+        </div>
+        <div class="phase-output">&#10148; 產出：各部門 AI 潛力評估 + Top 3 問題清單</div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase-row">
+      <div class="phase-dot-v">&#128483;</div>
+      <div class="phase-body">
+        <div class="phase-num-v">PHASE 2</div>
+        <div class="phase-name-v">部門主管深度訪談</div>
+        <div class="phase-desc-v">一對一訪談各部門主管，了解他們對 AI 的真實想法 — 是期待、觀望、還是排斥？每個主管的態度會決定該部門的導入策略。</div>
+        <div class="phase-details">
+          <ul>
+            <li>了解主管對 AI 導入的想法與想像</li>
+            <li>確認是否有排斥心態或擔憂</li>
+            <li>盤點各部門的日常流程與痛點</li>
+            <li>發掘主管沒說出口的隱性需求</li>
+          </ul>
+        </div>
+        <div class="phase-output">&#10148; 產出：各部門 AI 準備度報告</div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase-row">
+      <div class="phase-dot-v">&#128202;</div>
+      <div class="phase-body">
+        <div class="phase-num-v">PHASE 3</div>
+        <div class="phase-name-v">AI 分級報告（給老闆）</div>
+        <div class="phase-desc-v">綜合工作坊觀察 + 主管訪談結果，幫老闆整理出一份清楚的部門分級報告，決定每個部門的下一步。</div>
+        <div class="phase-details">
+          <ul>
+            <li>&#9989; 哪些部門用既有工具就能解決問題（NotebookLM 即可）</li>
+            <li>&#9888; 哪些部門對 AI 較為反感（需要時間和策略）</li>
+            <li>&#128640; 哪些部門可以深入導入、成為 AI 種子</li>
+            <li>每個部門的建議行動方案與優先順序</li>
+          </ul>
+        </div>
+        <div class="phase-output">&#10148; 產出：部門 AI 導入分級報告 + 行動方案</div>
+      </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="phase-row">
+      <div class="phase-dot-v">&#127919;</div>
+      <div class="phase-body">
+        <div class="phase-num-v">PHASE 4</div>
+        <div class="phase-name-v">組建 AI 種子團隊</div>
+        <div class="phase-desc-v">從全公司各部門中，挑選對 AI 有興趣、有學習力的夥伴，組成跨部門 AI 種子團隊。不需要會寫程式，重點是意願和行動力。</div>
+        <div class="phase-details">
+          <ul>
+            <li>每部門至少 1 位種子夥伴</li>
+            <li>跨部門組成 AI 種子小組</li>
+            <li>進階 AI 工具深度教學</li>
+            <li>帶實際業務資料現場操作</li>
+          </ul>
+        </div>
+        <div class="phase-output">&#10148; 產出：跨部門 AI 種子團隊正式成立</div>
+      </div>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="phase-row">
+      <div class="phase-dot-v">&#128293;</div>
+      <div class="phase-body">
+        <div class="phase-num-v">PHASE 5</div>
+        <div class="phase-name-v">AI 種子聚會（長期運作）</div>
+        <div class="phase-desc-v">每月 2-3 次，像 BNI 一樣運作。不只聽老師講，每個人都要上台分享「我是、我有、我要」。追蹤每個人的 AI 使用進度。</div>
+        <div class="phase-details">
+          <ul>
+            <li>每月 2-3 次定期聚會</li>
+            <li>BNI 式「我是、我有、我要」分享機制</li>
+            <li>每人分享：最近用了哪些 AI、做了什麼成果</li>
+            <li>提出需要什麼支持，互相學習</li>
+            <li>阿峰老師帶進新工具、新技巧</li>
+            <li>追蹤全員 AI 使用進度與成效</li>
+          </ul>
+        </div>
+        <div class="phase-output">&#10148; 產出：AI 文化內化、團隊自主運作</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== BNI-STYLE MEETING ====== -->
+<section id="bni-meeting">
+  <div class="section-label">AI SEED MEETING</div>
+  <h2 class="section-title">AI 種子聚會怎麼運作？</h2>
+  <p class="section-desc">像 BNI 一樣，每個人都是主角。不只聽老師分享，更重要的是每個人都上台說。</p>
+
+  <div class="bni-highlight">
+    <div class="bni-title">每次聚會的「我是、我有、我要」</div>
+    <div class="bni-subtitle">每位種子夥伴用 3 分鐘分享自己的 AI 使用近況，讓團隊互相了解、互相支持。</div>
+
+    <div class="ihiw-grid">
+      <div class="ihiw-card">
+        <div class="ihiw-icon">&#128075;</div>
+        <h4>我是</h4>
+        <p>我是哪個部門的誰，<br>我最近在做什麼事情，<br>目前遇到什麼挑戰。</p>
+      </div>
+      <div class="ihiw-card">
+        <div class="ihiw-icon">&#127775;</div>
+        <h4>我有</h4>
+        <p>我最近學了哪些 AI 工具，<br>做出了什麼成果，<br>想分享給大家。</p>
+      </div>
+      <div class="ihiw-card">
+        <div class="ihiw-icon">&#128588;</div>
+        <h4>我要</h4>
+        <p>我需要什麼支持，<br>想解決什麼問題，<br>希望誰能幫我。</p>
+      </div>
+    </div>
+
+    <div class="bni-note">
+      每月 <strong>2-3 次</strong>定期聚會 &#8226; 每次 <strong>1-2 小時</strong> &#8226; 阿峰老師帶新工具 + 全員分享<br>
+      透過持續追蹤，清楚知道每個人的 AI 使用進度、狀況、需求
+    </div>
+  </div>
+</section>
+
+<!-- ====== QUOTE 2 ====== -->
+<section class="quote-section">
+  <div class="quote-text">
+    我幫你們建置完系統之後，<br>
+    說不定<span class="cyan">半年後你們的人</span><br>
+    就做出<span class="orange">一模一樣的系統</span>了。
+  </div>
+  <p class="quote-author">這就是雙軌並行的終極目標 — 讓你們不再需要我</p>
+</section>
+
+<!-- ====== PRICING ====== -->
+<section id="pricing">
+  <div class="section-label">PRICING</div>
+  <h2 class="section-title">收費方案</h2>
+  <p class="section-desc">所有服務統一以小時計費 — 不論是上課、訪談、諮詢、還是系統輔導，簡單透明。</p>
+
+  <div class="pricing-section">
+    <div class="pricing-cards">
+      <div class="pricing-card pricing-standard">
+        <div class="pricing-card-label">標準費率</div>
+        <div class="pricing-amount">
+          <span class="pricing-dollar">NT$</span>
+          <span class="pricing-number">12,000</span>
+          <span class="pricing-unit">/小時</span>
+        </div>
+        <p class="pricing-note">適用於一般企業客戶</p>
+        <ul class="pricing-includes">
+          <li><span class="pricing-check">&#10003;</span> AI 工作坊授課</li>
+          <li><span class="pricing-check">&#10003;</span> 部門主管訪談</li>
+          <li><span class="pricing-check">&#10003;</span> AI 導入諮詢</li>
+          <li><span class="pricing-check">&#10003;</span> 種子團隊輔導</li>
+          <li><span class="pricing-check">&#10003;</span> 系統建置顧問</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card pricing-bni">
+        <div class="pricing-badge">BNI 夥伴優惠</div>
+        <div class="pricing-card-label">BNI 夥伴費率</div>
+        <div class="pricing-amount">
+          <span class="pricing-dollar">NT$</span>
+          <span class="pricing-number">8,000</span>
+          <span class="pricing-unit">/小時</span>
+        </div>
+        <p class="pricing-note">感謝 BNI 夥伴的信任與引薦</p>
+        <ul class="pricing-includes">
+          <li><span class="pricing-check">&#10003;</span> AI 工作坊授課</li>
+          <li><span class="pricing-check">&#10003;</span> 部門主管訪談</li>
+          <li><span class="pricing-check">&#10003;</span> AI 導入諮詢</li>
+          <li><span class="pricing-check">&#10003;</span> 種子團隊輔導</li>
+          <li><span class="pricing-check">&#10003;</span> 系統建置顧問</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pricing-footer">
+      所有服務項目<strong>統一費率</strong>，不分類型 &#8226; 以實際時數計算 &#8226; <span class="cyan">簡單透明，沒有隱藏費用</span><br>
+      系統打造另以<strong>使用量計費</strong>，不收建置費
+    </div>
+  </div>
+</section>
+
+<!-- ====== NEXT STEPS ====== -->
+<section id="next-steps">
+  <div class="section-label">NEXT STEPS</div>
+  <h2 class="section-title">接下來要做的事</h2>
+  <p class="section-desc">確認這四件事，我們就可以正式啟動。</p>
+
+  <div class="next-steps">
+    <div class="step-row">
+      <div class="step-num">01</div>
+      <div class="step-text"><strong>新惠</strong>挑一個簡單藥品（10-15 個檔案），給老師做 NotebookLM 展示</div>
+      <div class="step-who client">綠十字</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">02</div>
+      <div class="step-text"><strong>小光</strong>把財務報表串接的步驟、流程、檔案寫下來</div>
+      <div class="step-who client">綠十字</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">03</div>
+      <div class="step-text">產品部給一個藥品資料，老師<strong>測試 Manus 爬 TFDA</strong> 可行性</div>
+      <div class="step-who teacher">阿峰老師</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">04</div>
+      <div class="step-text">等<strong>老闆回來</strong>，安排到公司實地討論，正式啟動全公司 AI 工作坊</div>
+      <div class="step-who client">綠十字</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<section id="contact" class="cta-section">
+  <div class="cta-title">
+    準備好讓 AI 為綠十字工作了嗎？
+  </div>
+  <p class="section-desc" style="text-align:center;margin:0 auto;">
+    阿峰老師（黃敬峰）| 企業 AI 實戰培訓專家<br>
+    <strong style="color:var(--white)">「你是機長，AI 是機組人員」</strong>
+  </p>
+
+  <div class="cta-info">
+    <div class="cta-item">
+      <div class="cta-item-label">Email</div>
+      <div class="cta-item-value"><a href="mailto:ai@autolab.cloud">ai@autolab.cloud</a></div>
+    </div>
+    <div class="cta-item">
+      <div class="cta-item-label">官網</div>
+      <div class="cta-item-value"><a href="https://www.autolab.cloud" target="_blank">www.autolab.cloud</a></div>
+    </div>
+    <div class="cta-item">
+      <div class="cta-item-label">手機 / LINE</div>
+      <div class="cta-item-value"><a href="tel:0976715102">0976-715-102</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 <a href="https://www.autolab.cloud" target="_blank">Autolab</a> | 阿峰老師 AI 實戰培訓 | 為綠十字量身打造
+</footer>
+
+<!-- ====== SCRIPTS ====== -->
+<script>
+// Particle System
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+const PARTICLE_COUNT = 50;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function createParticle() {
+  return {
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3,
+    r: Math.random() * 2 + 0.5,
+    alpha: Math.random() * 0.3 + 0.1
+  };
+}
+
+function initParticles() {
+  particles = [];
+  for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(createParticle());
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach((p, i) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0, 212, 255, ${p.alpha})`;
+    ctx.fill();
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = p.x - particles[j].x;
+      const dy = p.y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 150) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(0, 212, 255, ${0.05 * (1 - dist / 150)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  });
+  requestAnimationFrame(drawParticles);
+}
+
+resizeCanvas();
+initParticles();
+drawParticles();
+window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+
+// Scroll Animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+// Counter Animation
+function animateCounters() {
+  document.querySelectorAll('.counter').forEach(counter => {
+    const target = parseInt(counter.dataset.target);
+    const duration = 2000;
+    const start = performance.now();
+    function update(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(eased * target);
+      counter.textContent = (target >= 1000 ? current.toLocaleString() : current) + '+';
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  });
+}
+
+const heroObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      setTimeout(animateCounters, 800);
+      heroObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+heroObs.observe(document.getElementById('hero'));
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    const t = document.querySelector(this.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+</body>
+</html>
